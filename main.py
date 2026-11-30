@@ -29,6 +29,10 @@ assert 1 <= len(ENTRY.strip()) <= 20, "entry must be 1-20 characters"
 assert ENTRY.strip(), "entry must not be only white space"
 assert len(ENTRY.strip().split()) == 1, "entry must be a single word"
 assert ENTRY.strip().isalpha(), "entry must be plain letters only"
+assert ENTRY.strip()[0].isupper(), "entry must read as a name: capitalised"
+assert ENTRY.endswith("\n") and ENTRY.count("\n") == 1, (
+    "entry must end with exactly one newline"
+)
 
 
 def main() -> None:
@@ -39,6 +43,9 @@ def main() -> None:
     # would hand the judge a different word, and there is no second chance
     # once the entry is graded.
     assert out.read_text(encoding="utf-8") == ENTRY, "entry.txt mismatch"
+    # Echo what was written, so the harness log shows the exact entry.
+    print(f"entry: {ENTRY.strip()} ({len(ENTRY.strip())} chars, "
+          f"{len(ENTRY.encode('utf-8'))} bytes)")
 
 
 if __name__ == "__main__":
